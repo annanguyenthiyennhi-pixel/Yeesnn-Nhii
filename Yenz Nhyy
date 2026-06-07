@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thanh Xuân Của Yến Nhi</title>
+    <style>
+        :root {
+            --primary-color: #ffb7b2;
+            --secondary-color: #ffdac1;
+            --text-color: #4a4a4a;
+            --bg-color: #fff5f5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            text-align: center;
+            padding: 4rem 1rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        header p {
+            font-style: italic;
+            font-size: 1.2rem;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            background: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        nav a {
+            color: var(--text-color);
+            padding: 14px 20px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary-color);
+            background-color: #fff0f0;
+        }
+
+        /* Container chung */
+        .container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        section {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+        }
+
+        h2 {
+            color: #e07a5f;
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        /* Gallery - Kho ảnh */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .gallery-item {
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            position: relative;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-item .desc {
+            position: absolute;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            width: 100%;
+            padding: 10px;
+            font-size: 0.9rem;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .gallery-item:hover .desc {
+            opacity: 1;
+        }
+
+        /* Timeline - Dòng thời gian */
+        .timeline {
+            position: relative;
+            border-left: 3px solid var(--primary-color);
+            padding-left: 20px;
+            margin-left: 10px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -27px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            border: 2px solid white;
+        }
+
+        .timeline-date {
+            font-weight: bold;
+            color: #e07a5f;
+        }
+
+        /* Lưu bút (Guestbook) */
+        .guestbook-form input, .guestbook-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        .guestbook-form input:focus, .guestbook-form textarea:focus {
+            border-color: var(--primary-color);
+        }
+
+        .guestbook-form button {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .guestbook-form button:hover {
+            background: #e5a39e;
+        }
+
+        .messages-list {
+            margin-top: 30px;
+        }
+
+        .message-card {
+            background: #fff8f8;
+            padding: 15px;
+            border-left: 4px solid var(--primary-color);
+            border-radius: 4px;
+            margin-bottom: 15px;
+        }
+
+        .message-author {
+            font-weight: bold;
+            font-size: 0.95rem;
+            color: #e07a5f;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background: #4a4a4a;
+            color: white;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header id="home">
+        <h1>Thanh Xuân Của Yến Nhi 🌸</h1>
+        <p>"Thanh xuân giống như một cơn mưa rào, dù có bị cảm vẫn muốn quay lại lần nữa..."</p>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#home">Trang Chủ</a>
+        <a href="#gallery">Kho Ảnh</a>
+        <a href="#timeline">Kỷ Niệm</a>
+        <a href="#guestbook">Lưu Bút</a>
+    </nav>
+
+    <div class="container">
+        <!-- Lời mở đầu -->
+        <section>
+            <h2>Thân gửi Yến Nhi,</h2>
+            <p style="text-align: center; font-size: 1.1rem;">
+                Trang web này được dựng nên để làm nơi lưu giữ những nụ cười, giọt nước mắt, 
+                những người bạn và những năm tháng thanh xuân rực rỡ nhất của cậu. 
+                Dù mai sau có đi đâu xa, chỉ cần mở trang web này ra, thanh xuân của chúng ta sẽ luôn ở lại.
+            </p>
+        </section>
+
+        <!-- Kho ảnh kỷ niệm -->
+        <section id="gallery">
+            <h2>Kỷ Niệm Bằng Tranh 📸</h2>
+            <div class="gallery">
+                <!-- Hãy thay link ảnh thật của Yến Nhi vào phần src bên dưới -->
+                <div class="gallery-item">
+                    <img src="blob:https://chat.zalo.me/65799ea2-e701-4cf2-883b-215b7dcf4645" alt="Kỷ niệm 1">
+                    <div class="desc">Ngày khai trường rực rỡ</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://picsum.photos/400/300?random=2" alt="Kỷ niệm 2">
+                    <div class="desc">Những buổi chiều la cà trà sữa</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://picsum.photos/400/300?random=3" alt="Kỷ niệm 3">
+                    <div class="desc">Mùa bế giảng đong đầy nước mắt</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://picsum.photos/400/300?random=4" alt="Kỷ niệm 4">
+                    <div class="desc">Chuyến đi xa đầu tiên cùng nhau</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dòng thời gian -->
+        <section id="2026">
+            <h2>Dòng Thời Gian Thanh Xuân ⏳</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <p class="timeline-date">Tháng 09 / 2023</p>
+                    <p>Lần đầu tiên bước chân vào cánh cổng cấp 3, Yến Nhi bỡ ngỡ gặp những người bạn mới.</p>
+                </div>
+                <div class="timeline-item">
+                    <p class="timeline-date">Tháng 03 / 2024</p>
+                    <p>Đạt giải thưởng học sinh giỏi - Niềm tự hào của cả lớp!</p>
+                </div>
+                <div class="timeline-item">
+                    <p class="timeline-date">Tháng 05 / 2026</p>
+                    <p>Mùa hạ cuối cùng, những chiếc áo đồng phục đầy chữ ký và những cái ôm nghẹn ngào.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lưu bút -->
+        <section id="guestbook">
+            <h2>Gửi Lời Chúc Đến Yến Nhi ✍️</h2>
+            <form class="guestbook-form" id="wishForm">
+                <input type="text" id="txtName" placeholder="Tên của bạn là gì nè?" required>
+                <textarea id="txtMessage" rows="4" placeholder="Viết những lời chúc tốt đẹp nhất gửi tới Yến Nhi tại đây nhé..." required></textarea>
+                <button type="submit">Gửi Lời Chúc</button>
+            </form>
+
+            <div class="messages-list" id="messagesList">
+                <div class="message-card">
+                    <p class="message-author">Từ Minh Trí (Thằng bạn thân):</p>
+                    <p>Chúc Yến Nhi luôn xinh đẹp, học giỏi và luôn cười tươi như thế này nhé! Mãi là bạn thân!</p>
+                </div>
+                <div class="message-card">
+                    <p class="message-author">Từ Lan Hương:</p>
+                    <p>Cảm ơn Nhi vì đã làm một phần thanh xuân tuyệt vời của tớ. Nhớ giữ liên lạc nha cậu ơi!</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>Made with ❤️ for Yến Nhi | © 2026 Kỷ Niệm Thanh Xuân</p>
+    </footer>
+
+    <!-- JavaScript xử lý lưu bút tạm thời -->
+    <script>
+        document.getElementById('wishForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Lấy giá trị từ form
+            const name = document.getElementById('txtName').value;
+            const message = document.getElementById('txtMessage').value;
+            
+            // Tạo một thẻ tin nhắn mới
+            const messageCard = document.createElement('div');
+            messageCard.className = 'message-card';
+            messageCard.innerHTML = `
+                <p class="message-author">Từ ${name}:</p>
+                <p>${message}</p>
+            `;
+            
+            // Thêm vào danh sách (đẩy lên đầu)
+            const messagesList = document.getElementById('messagesList');
+            messagesList.insertBefore(messageCard, messagesList.firstChild);
+            
+            // Reset form
+            document.getElementById('txtName').value = '';
+            document.getElementById('txtMessage').value = '';
+            
+            alert('Lời chúc của bạn đã được gửi tới Yến Nhi thành công! ✨');
+        });
+    </script>
+</body>
+</html>
